@@ -1,1274 +1,525 @@
-
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Rich Menu System</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        mint: {
-                            50: '#f0fdfc',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            300: '#5eead4',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                        },
-                        rose: {
-                            50: '#fff1f2',
-                            100: '#ffe4e6',
-                            200: '#fecdd3',
-                            300: '#fda4af',
-                            400: '#fb7185',
-                            500: '#f43f5e',
-                            600: '#e11d48',
-                            700: '#be123c',
-                            800: '#9f1239',
-                            900: '#881337',
-                        }
-                    },
-                    backdropBlur: {
-                        xs: '2px',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .glass-dark {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #f0fdfc 0%, #ecfdf5 50%, #f0fdf4 100%);
-        }
-        
-        .gradient-mint-rose {
-            background: linear-gradient(135deg, #5eead4 0%, #99f6e4 100%);
-        }
-        
-        .hover-lift {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .hover-lift:hover {
-            transform: translateY(-8px) scale(1.02);
-        }
-        
-        .menu-item {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .menu-item:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), 0 15px 25px rgba(0, 0, 0, 0.15), inset 0 2px 0 rgba(255,255,255,0.6);
-        }
-        
-        .menu-item:active {
-            transform: translateY(-2px) scale(0.98);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-        
-        .floating-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 50;
-        }
-        
-        @media (max-width: 768px) {
-            .floating-btn {
-                bottom: 1rem;
-                right: 1rem;
-            }
-        }
-        
-        .modal-backdrop {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-        }
-        
-        .search-highlight {
-            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
-            padding: 0.125rem 0.25rem;
-            border-radius: 0.25rem;
-        }
-        
-        .category-badge {
-            background: linear-gradient(135deg, rgba(94, 234, 212, 0.2) 0%, rgba(153, 246, 228, 0.2) 100%);
-            border: 1px solid rgba(94, 234, 212, 0.3);
-        }
-        
-        .icon-selector {
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        .icon-selector::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .icon-selector::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 3px;
-        }
-        
-        .icon-selector::-webkit-scrollbar-thumb {
-            background: rgba(94, 234, 212, 0.5);
-            border-radius: 3px;
-        }
-        
-        .icon-selector::-webkit-scrollbar-thumb:hover {
-            background: rgba(94, 234, 212, 0.7);
-        }
-        
-        /* Cute icon animations */
-        .animated-icon {
-            animation: bounce 2s infinite;
-        }
-        
-        .animated-icon:nth-child(2n) {
-            animation: wiggle 2.5s infinite;
-        }
-        
-        .animated-icon:nth-child(3n) {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateY(0);
-            }
-            40% {
-                transform: translateY(-10px);
-            }
-            60% {
-                transform: translateY(-5px);
-            }
-        }
-        
-        @keyframes wiggle {
-            0%, 100% {
-                transform: rotate(0deg);
-            }
-            25% {
-                transform: rotate(-5deg);
-            }
-            75% {
-                transform: rotate(5deg);
-            }
-        }
-        
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.1);
-            }
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<title>Smart Hub สถาบันบำราศนราดูร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --b:#f6f7f9; --hi:#ffffff; --lo:#cdd2da;          /* พื้น แสง เงา ของปุ่มนูน */
+  --ink:#23272e; --soft:#5b626d; --accent:#0f766e; --accent-deep:#3c434e;
+  --icon:linear-gradient(#0f766e,#0f766e);
+  --ac:linear-gradient(145deg,#15897f,#0b5f58);
+  --line:#dfe3e8; --card:var(--b); --danger:#a93414;
+  --up:-6px -6px 13px var(--hi),7px 7px 15px var(--lo),inset 1px 1px 0 var(--hi);
+  --up-s:-4px -4px 8px var(--hi),4px 4px 9px var(--lo),inset 1px 1px 0 var(--hi);
+  --in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi);
+  --in-s:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi);
+  --tile:clamp(60px,16.8vw,78px);
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{font-family:'Sarabun','Noto Sans Thai',sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.5;
+  min-height:100vh;padding:env(safe-area-inset-top) 0 calc(116px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid rgba(15,118,110,.6);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 
-    </style>
+header.wrap{padding-top:30px;padding-bottom:12px}
+h1{font-size:clamp(1.3rem,5.6vw,2rem);font-weight:600;line-height:1.25}
+h1,h2,dialog h3,.btn.main,.name{font-family:'Prompt','Sarabun',sans-serif}
+.brand{display:flex;align-items:center;gap:16px}
+.mark{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.6rem;color:var(--accent);box-shadow:var(--up)}
+header p{color:var(--soft);font-size:.95rem}
+.goals{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:18px;font-size:.9rem;color:var(--accent-deep)}
+.goals b{font-weight:inherit}
+.goals i{color:var(--accent);margin-right:6px}
+
+.tools{display:flex;gap:14px;margin-top:18px}
+.tools .btn{flex:0 1 auto;white-space:nowrap}
+@media(max-width:480px){.tools .btn{flex:1;padding:0 10px}}
+nav{position:sticky;top:0;z-index:5}
+nav.stuck{background:var(--b)}
+.chips{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:14px 18px 16px;max-width:1040px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:0 18px;border-radius:21px;background:var(--b);box-shadow:var(--up-s);font-size:.92rem;font-weight:500;color:var(--soft);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ac);color:#fff;box-shadow:-4px -4px 8px var(--hi),4px 4px 9px var(--lo),inset 1px 1px 1px rgba(255,255,255,.4)}
+.chip:active,.btn:active,.round:active{box-shadow:var(--in-s)}
+
+section{padding-top:22px}
+h2{font-size:1.05rem;font-weight:600;color:var(--accent-deep);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 6px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:28px 10px}}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:0;
+  text-decoration:none;color:inherit;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tile{position:relative;width:var(--tile);height:var(--tile);border-radius:34%;display:grid;place-items:center;flex:none;
+  background:var(--b);font-size:calc(var(--tile)*.42);
+  box-shadow:var(--up);transition:box-shadow .15s,transform .15s}
+@supports(corner-shape:squircle){.tile{border-radius:52%;corner-shape:squircle}}
+.tile i,.mark i,.goals i,.act:not(.del) i{background:var(--fg,var(--icon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile i,.mark i{box-sizing:content-box;padding:.18em}
+.app:active .tile{box-shadow:var(--in);transform:scale(.97)}
+.name{font-size:.78rem;font-weight:500;line-height:1.45;text-align:center;max-width:100%;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:640px){.name{font-size:.88rem}}
+.badge{position:absolute;top:-9px;left:calc(50% - var(--tile)/2 - 11px);width:32px;height:32px;border-radius:50%;
+  background:var(--danger);color:#fff;border:3px solid var(--b);display:none;place-items:center;font-size:.75rem;z-index:2;padding:0}
+.badge::after{content:"";position:absolute;inset:-8px}
+.cell{position:relative;min-width:0}
+.editing .badge{display:grid}
+@media(prefers-reduced-motion:no-preference){
+  .editing .tile{animation:wig .32s ease-in-out infinite alternate}
+  .cell:nth-child(even) .tile{animation-delay:-.16s}
+  @keyframes wig{from{rotate:-1.3deg}to{rotate:1.3deg}}
+}
+.empty{text-align:center;color:var(--soft);padding:48px 16px}
+.empty button{margin-top:14px}
+
+.plans{list-style:none;padding:0;border-radius:30px;box-shadow:var(--up);overflow:hidden}
+.plans li+li{border-top:1px solid var(--line)}
+.plan{display:block;width:100%;text-align:left;padding:14px 18px}
+.plan b{font-weight:500;display:block}
+.plan small{color:var(--soft);font-size:.84rem}
+.bar{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:.86rem;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.bar span:first-child{flex:1;height:12px;border-radius:6px;box-shadow:var(--in-s);padding:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4fb3a9,#0f766e)}
+.bar span:last-child{min-width:3em;text-align:right}
+.planhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.planhead h2{margin:0}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:22px 12px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(246,247,249,0),#f6f7f9 34%);pointer-events:none}
+.pill{pointer-events:auto;max-width:640px;margin:0 auto;height:60px;display:flex;align-items:center;border-radius:30px;background:var(--b);box-shadow:var(--in);padding:0 7px 0 24px}
+.pill:focus-within{box-shadow:var(--in),0 0 0 2px var(--accent)}
+.pill input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:1.05rem;height:100%}
+.pill input::placeholder{color:#626974;opacity:1}
+.round{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.1rem;color:var(--accent-deep);box-shadow:var(--up-s)}
+.donebar{pointer-events:auto;max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--b);border-radius:30px;padding:7px 7px 7px 24px;
+  box-shadow:var(--up);min-height:60px}
+.donebar span{flex:1;font-size:.92rem;line-height:1.35}
+
+.btn{min-height:46px;padding:0 20px;border-radius:23px;background:var(--b);box-shadow:var(--up-s);font-weight:500}
+.btn.main{background:var(--ac);color:#fff}
+.btn.del{color:var(--danger)}
+.btn.del.solid{background:var(--danger);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+
+dialog{border:0;padding:0;color:inherit;background:var(--card);width:min(560px,100%);max-width:100%;max-height:92dvh;
+  margin:auto auto 0;border-radius:30px 30px 0 0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:640px){dialog{margin:auto;border-radius:30px}}
+dialog::backdrop{background:rgba(35,39,46,.42)}
+dialog form,.sheet{padding:24px 20px calc(20px + env(safe-area-inset-bottom))}
+dialog h3{font-size:1.2rem;font-weight:600;margin-bottom:14px;overflow-wrap:anywhere}
+dialog p{color:var(--soft);margin-bottom:18px;overflow-wrap:anywhere}
+.act{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;text-align:left;border-radius:16px;padding:0 10px}
+.act i{width:24px;text-align:center;color:var(--accent)}
+.act.del,.act.del i{color:var(--danger)}
+@media(hover:hover){.act:hover{box-shadow:var(--in-s)}}
+label,.lab{display:block;font-size:.9rem;font-weight:500;margin:14px 0 6px}
+.field{width:100%;min-height:50px;border-radius:26px;border:0;background:var(--b);box-shadow:var(--in);padding:12px 20px;font-size:1rem}
+select.field{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%233c434e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center}
+textarea.field{min-height:88px;resize:vertical}
+.preview{display:flex;align-items:center;gap:16px}
+.preview .name{text-align:left;font-size:1rem}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:212px;overflow:auto;border-radius:26px;padding:12px;box-shadow:var(--in)}
+.icons button{height:46px;border-radius:14px;font-size:1.15rem;color:var(--soft)}
+.icons button[aria-pressed=true]{background:var(--ac);color:#fff}
+.tones{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 8px;padding:4px 0 10px}
+.tones button,.own{width:40px;height:40px;border-radius:50%;justify-self:center;margin:0;padding:0;position:relative;box-shadow:var(--up-s);display:grid;place-items:center}
+.tones button::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--c)}
+.tones button[aria-pressed=true],.own.on{outline:3px solid var(--c);outline-offset:2px}
+.own{color:var(--c,var(--accent-deep));font-size:1.1rem;cursor:pointer}
+.own input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.own:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.ownhint{grid-column:span 6;align-self:center;font-size:.88rem;color:var(--soft)}
+.foot{display:flex;gap:10px;margin-top:22px}
+form .foot{position:sticky;bottom:0;margin:22px -20px calc(-20px - env(safe-area-inset-bottom));padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--card);z-index:3}
+.foot .main,.foot .solid{flex:1}
+.err{color:var(--danger);font-size:.9rem;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#2b3038;color:#fff;border-radius:22px;padding:10px 20px;font-size:.93rem;z-index:40;width:max-content;max-width:90vw;border:0;margin:0;inset-block-start:auto}
+</style>
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Header -->
-    <header class="bg-mint-100 border-b border-mint-200">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center">
-                    <h1 class="text-2xl md:text-3xl font-bold text-black flex items-center">
-                        <i class="fas fa-folder-open text-black mr-3"></i>
-                        แฟ้มผลงาน แผนก TMC
-                    </h1>
-                </div>
-                
-                <!-- Add Menu Button -->
-                <button 
-                    id="addMenuBtn"
-                    class="bg-white hover-lift rounded-full px-6 py-3 flex items-center text-black hover:bg-gray-100 transition-all font-medium shadow-lg border border-gray-300"
-                >
-                    <i class="fas fa-plus mr-2"></i>
-                    เพิ่มเมนู
-                </button>
-            </div>
-            
-            <div class="mt-3">
-                <p class="text-black">สถาบันบำราศนราดูร</p>
-                <p class="text-black text-sm mt-1 italic">วิสัยทัศน์ "เป็นองค์กรต้นแบบในการสร้างองค์ความรู้ ด้านโรคอุบัติใหม่/อุบัติซ้ำ ในระดับนานาชาติ ภายในปี 2570"</p>
-                <div class="flex flex-wrap gap-2 mt-4 justify-center">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/80 text-black border border-gray-300">
-                        <i class="fas fa-shield-alt mr-1 animated-icon"></i>
-                        2 P Safety Goals (SIMPLE) • ผู้ป่วยปลอดภัย เราก็ปลอดภัย
-                    </span>
-                </div>
-                
-                <!-- Real-time Date and Time Display -->
-                <div class="mt-4 p-4 bg-white/90 rounded-2xl border border-gray-200 shadow-sm">
-                    <div class="flex flex-col items-center space-y-2">
-                        <div class="flex items-center space-x-3">
-                            <i class="fas fa-calendar-alt text-mint-600 text-lg"></i>
-                            <span id="currentDate" class="text-lg font-semibold text-gray-800"></span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <i class="fas fa-clock text-mint-600 text-lg"></i>
-                            <span id="currentTime" class="text-2xl font-bold text-mint-700 font-mono tracking-wider"></span>
-                        </div>
+<body>
+<header class="wrap">
+  <div class="brand"><span class="mark"><i class="fas fa-droplet"></i></span><div><h1 id="hubTitle"></h1><p id="hubSub"></p></div></div>
+  <div class="goals"><span><i class="fas fa-shield-alt"></i><b id="hubGoal"></b></span><span><i class="fas fa-heart"></i>ผู้ป่วยปลอดภัย เราก็ปลอดภัย</span></div>
+  <div class="tools"><button class="btn main" id="addMenu"><i class="fas fa-plus"></i> เพิ่มเมนู</button><button class="btn" id="editMenuBtn"><i class="fas fa-pen"></i> <span>แก้ไข / ลบเมนู</span></button></div>
+</header>
+<nav aria-label="หมวดหมู่"><div class="chips" id="chips"></div></nav>
 
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+<main class="wrap">
+  <div id="menus"><p class="empty">กำลังโหลดเมนู</p></div>
+  <section id="planSec">
+    <div class="planhead"><h2>แผนพัฒนาต่อเนื่อง</h2><button class="btn" id="addPlan"><i class="fas fa-plus"></i> เพิ่มแผน</button></div>
+    <ul class="plans" id="plans"><li class="empty">กำลังโหลดแผน</li></ul>
+  </section>
+</main>
 
-    <!-- Loading -->
-    <div id="loading" class="flex flex-col items-center justify-center min-h-[50vh]">
-        <div class="animate-spin rounded-full h-16 w-16 border-4 border-mint-200 border-t-mint-500"></div>
-        <p class="mt-4 text-gray-600 font-medium">กำลังโหลดข้อมูลเมนู...</p>
-    </div>
+<div class="dock">
+  <div class="pill" id="pill">
+    <input id="q" type="search" placeholder="ค้นหา" aria-label="ค้นหาระบบ" autocomplete="off">
+    <button class="round" id="more" aria-label="เมนูจัดการ"><i class="fas fa-ellipsis-v"></i></button>
+  </div>
+  <div class="donebar" id="donebar" hidden><span>แตะไอคอนเพื่อแก้ไข แตะปุ่มลบสีแดงเพื่อลบ</span><button class="btn main" id="done">เสร็จสิ้น</button></div>
+</div>
 
-    <!-- Menu Container -->
-    <main id="menuContainer" class="container mx-auto px-4 py-8 hidden">
-        <!-- Categories will be rendered here -->
-    </main>
+<!-- เมนูจัดการ และเมนูเมื่อกดไอคอนค้าง -->
+<dialog id="actDlg"><div class="sheet"><h3 id="actTitle"></h3><div id="actList"></div></div></dialog>
 
-    <!-- Footer Credit -->
-    <footer class="mt-16 py-6 bg-gradient-to-r from-mint-50 to-green-50 border-t border-mint-200">
-        <div class="container mx-auto px-4 text-center">
-            <div class="flex items-center justify-center space-x-2 mb-1">
-                <i class="fas fa-user-md text-sm text-green-600"></i>
-                <i class="fas fa-laptop-medical text-sm text-green-600"></i>
-                <i class="fas fa-heartbeat text-sm text-green-600"></i>
-            </div>
-            <p class="text-green-600 text-sm">
-                พัฒนาโดย ทีมสารสนเทศทางการพยาบาล
-            </p>
-        </div>
-    </footer>
+<!-- ฟอร์มเพิ่ม/แก้ไขเมนู -->
+<dialog id="menuDlg"><form id="menuForm" novalidate>
+  <h3 id="menuTitle"></h3>
+  <div class="preview"><div class="tile" id="pvTile"><i></i></div><div class="name" id="pvName"></div></div>
+  <label for="fName">ชื่อเมนู</label><input class="field" id="fName" autocomplete="off">
+  <label for="fLink">ลิงก์</label><input class="field" id="fLink" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+  <label for="fType">ประเภทงาน</label><select class="field" id="fType"></select>
+  <div class="lab">ไอคอน</div><div class="icons" id="fIcons"></div>
+  <div class="lab">สีไอคอน</div><div class="tones" id="fTones"><label class="own" id="ownWrap"><i class="fas fa-palette"></i><input type="color" id="fOwn" aria-label="เลือกสีเอง"></label><span class="ownhint">แตะจานสีเพื่อเลือกสีเอง</span></div>
+  <p class="err" id="menuErr" role="alert" hidden></p>
+  <div class="foot"><button type="button" class="btn del" id="menuDel">ลบ</button><button type="button" class="btn" data-close>ยกเลิก</button><button class="btn main" id="menuSave">บันทึก</button></div>
+</form></dialog>
 
+<!-- ฟอร์มเพิ่ม/แก้ไขแผน -->
+<dialog id="planDlg"><form id="planForm" novalidate>
+  <h3 id="planTitle"></h3>
+  <label for="pTitle">หัวข้อ</label><textarea class="field" id="pTitle"></textarea>
+  <label for="pProg">ความคืบหน้า (%)</label><input class="field" id="pProg" type="number" min="0" max="100" inputmode="numeric">
+  <label for="pNote">หมายเหตุ</label><textarea class="field" id="pNote"></textarea>
+  <p class="err" id="planErr" role="alert" hidden></p>
+  <div class="foot"><button type="button" class="btn del" id="planDel">ลบ</button><button type="button" class="btn" data-close>ยกเลิก</button><button class="btn main" id="planSave">บันทึก</button></div>
+</form></dialog>
 
+<!-- ยืนยันการลบ -->
+<dialog id="delDlg"><div class="sheet"><h3 id="delTitle"></h3><p>เมื่อลบแล้วจะนำกลับมาจากหน้านี้ไม่ได้</p><div id="delPwBox" hidden><label for="delPw">รหัสผ่านสำหรับลบเมนู</label><input class="field" id="delPw" type="password" autocomplete="off"></div><p class="err" id="delErr" role="alert" hidden></p>
+  <div class="foot"><button class="btn" data-close>ยกเลิก</button><button class="btn del solid" id="delGo">ลบ</button></div></div></dialog>
 
+<div id="toast" role="status" popover="manual"></div>
 
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  ตั้งค่าของแต่ละตึก: แก้เฉพาะส่วนนี้ โค้ดด้านล่างเหมือนกันทุกตึก  ║
+// ╚══════════════════════════════════════════════════════════╝
+const CONFIG = {
+  title: 'Smart Hub TMC',
+  subtitle: 'ระบบแฟ้มเก็บผลงาน สถาบันบำราศนราดูร',
+  goal: '2P Safety Goals (SIMPLE)',
+  backend: 'B',          // แบบของ Apps Script: 'A' = แบบไตเทียม, 'B' = แบบตึก 7/4
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbwsHTkOBn4QTynHIn_7kV5P7AnuDZvInbart6FsZ9UN7ea6BjJe3yU7Ha0YOoZVoZQG/exec',
+  planUrl: '',          // ลิงก์ Apps Script ของแผนพัฒนาต่อเนื่อง ถ้าไม่มีให้เว้นว่าง
+  deletePassword: '1234',          // รหัสก่อนลบเมนู ถ้าไม่ใช้ให้เว้นว่าง
+  // หมวดหมู่: ['ชื่อที่ใช้ในชีต', 'ชื่อย่อบนแถบ']
+  types: [
+    ['Daily Quality Check','Daily Check'],
+    ['Service profile และแผนพัฒนา','Service profile'],
+    ['ระบบคุณภาพและความปลอดภัย','คุณภาพและความปลอดภัย'],
+    ['Risk profile','Risk profile'],
+    ['KPI','KPI'],
+    ['Productivity','Productivity'],
+    ['ข้อมูลคลินิกและผลทางการแพทย์','ข้อมูลคลินิก'],
+    ['แนวปฏิบัติ','แนวปฏิบัติ'],
+    ['ผลงาน CQI และนวัตกรรม','CQI และนวัตกรรม'],
+    ['อื่นๆ','อื่นๆ']
+  ]
+};
+// ===== จบส่วนตั้งค่า =====
 
-    <!-- Add Menu Modal -->
-    <div id="addMenuModal" class="fixed inset-0 z-50 hidden">
-        <div class="modal-backdrop fixed inset-0" onclick="closeModal('addMenuModal')"></div>
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="glass-dark rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-                <!-- Modal Header -->
-                <div class="gradient-mint-rose text-white p-6 rounded-t-3xl">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xl font-semibold flex items-center">
-                            <i class="fas fa-plus mr-3"></i>
-                            เพิ่มเมนูใหม่
-                        </h3>
-                        <button onclick="closeModal('addMenuModal')" class="text-white hover:text-gray-200 transition-colors">
-                            <i class="fas fa-times text-xl"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Modal Body -->
-                <div class="p-6">
-                    <form id="addMenuForm" class="space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-black mb-2">ชื่อเมนู</label>
-                                <input 
-                                    type="text" 
-                                    id="menuName" 
-                                    required
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                                    placeholder="ใส่ชื่อเมนู..."
-                                >
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-black mb-2">ประเภท</label>
-                                <select 
-                                    id="menuType"
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                                >
-                                    <option value="Daily Quality Check">Daily Quality Check</option>
-                                    <option value="Service profile และแผนพัฒนา">Service profile และแผนพัฒนา</option>
-                                    <option value="ระบบคุณภาพและความปลอดภัย">ระบบคุณภาพและความปลอดภัย</option>
-                                    <option value="Risk profile">Risk profile</option>
-                                    <option value="KPI">KPI</option>
-                                    <option value="Productivity">Productivity</option>
-                                    <option value="ข้อมูลคลินิกและผลทางการแพทย์">ข้อมูลคลินิกและผลทางการแพทย์</option>
-                                    <option value="แนวปฏิบัติ">แนวปฏิบัติ</option>
-                                    <option value="ผลงาน CQI และนวัตกรรม">ผลงาน CQI และนวัตกรรม</option>
-                                    <option value="อื่นๆ">อื่นๆ</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">ลิงค์</label>
-                            <input 
-                                type="url" 
-                                id="menuLink" 
-                                required
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                                placeholder="https://example.com"
-                            >
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">เลือกไอคอน</label>
-                            <div id="iconSelector" class="icon-selector bg-gray-50 rounded-xl p-4 grid grid-cols-6 md:grid-cols-8 gap-3 border border-gray-300"></div>
-                            <input type="hidden" id="selectedIcon" value="fas fa-stethoscope">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">เลือกสี</label>
-                            <div id="colorSelector" class="bg-gray-50 rounded-xl p-4 grid grid-cols-8 md:grid-cols-10 gap-3 border border-gray-300"></div>
-                            <input type="hidden" id="selectedColor" value="#5eead4">
-                        </div>
-                    </form>
-                </div>
-                
-                <!-- Modal Footer -->
-                <div class="p-6 border-t border-gray-200 flex flex-col sm:flex-row gap-3 sm:justify-end">
-                    <button 
-                        type="button" 
-                        onclick="closeModal('addMenuModal')"
-                        class="px-6 py-3 rounded-xl border border-gray-300 text-black hover:bg-gray-100 transition-colors font-medium"
-                    >
-                        ยกเลิก
-                    </button>
-                    <button 
-                        type="button" 
-                        onclick="saveMenu()"
-                        class="px-6 py-3 rounded-xl gradient-mint-rose text-white hover:shadow-lg transition-all font-medium flex items-center justify-center"
-                    >
-                        <i class="fas fa-save mr-2"></i>
-                        บันทึก
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+const SCRIPT_URL = CONFIG.scriptUrl, PLAN_SCRIPT_URL = CONFIG.planUrl, TYPES = CONFIG.types, OTHER = 'อื่นๆ';
 
-    <!-- Edit Menu Modal -->
-    <div id="editMenuModal" class="fixed inset-0 z-50 hidden">
-        <div class="modal-backdrop fixed inset-0" onclick="closeModal('editMenuModal')"></div>
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="glass-dark rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-                <!-- Modal Header -->
-                <div class="gradient-mint-rose text-white p-6 rounded-t-3xl">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xl font-semibold flex items-center">
-                            <i class="fas fa-edit mr-3"></i>
-                            แก้ไขเมนู
-                        </h3>
-                        <button onclick="closeModal('editMenuModal')" class="text-white hover:text-gray-200 transition-colors">
-                            <i class="fas fa-times text-xl"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Modal Body -->
-                <div class="p-6">
-                    <form id="editMenuForm" class="space-y-6">
-                        <input type="hidden" id="editMenuId">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-black mb-2">ชื่อเมนู</label>
-                                <input 
-                                    type="text" 
-                                    id="editMenuName" 
-                                    required
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                                >
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-black mb-2">ประเภท</label>
-                                <select 
-                                    id="editMenuType"
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                                >
-                                    <option value="Daily Quality Check">Daily Quality Check</option>
-                                    <option value="Service profile และแผนพัฒนา">Service profile และแผนพัฒนา</option>
-                                    <option value="ระบบคุณภาพและความปลอดภัย">ระบบคุณภาพและความปลอดภัย</option>
-                                    <option value="Risk profile">Risk profile</option>
-                                    <option value="KPI">KPI</option>
-                                    <option value="Productivity">Productivity</option>
-                                    <option value="ข้อมูลคลินิกและผลทางการแพทย์">ข้อมูลคลินิกและผลทางการแพทย์</option>
-                                    <option value="แนวปฏิบัติ">แนวปฏิบัติ</option>
-                                    <option value="ผลงาน CQI และนวัตกรรม">ผลงาน CQI และนวัตกรรม</option>
-                                    <option value="อื่นๆ">อื่นๆ</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">ลิงค์</label>
-                            <input 
-                                type="url" 
-                                id="editMenuLink" 
-                                required
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent transition-all"
-                            >
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">เลือกไอคอน</label>
-                            <div id="editIconSelector" class="icon-selector bg-gray-50 rounded-xl p-4 grid grid-cols-6 md:grid-cols-8 gap-3 border border-gray-300"></div>
-                            <input type="hidden" id="editSelectedIcon" value="fas fa-stethoscope">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-black mb-2">เลือกสี</label>
-                            <div id="editColorSelector" class="bg-gray-50 rounded-xl p-4 grid grid-cols-8 md:grid-cols-10 gap-3 border border-gray-300"></div>
-                            <input type="hidden" id="editSelectedColor" value="#5eead4">
-                        </div>
-                    </form>
-                </div>
-                
-                <!-- Modal Footer -->
-                <div class="p-6 border-t border-gray-200 flex flex-col sm:flex-row gap-3 sm:justify-end">
-                    <button 
-                        type="button" 
-                        onclick="closeModal('editMenuModal')"
-                        class="px-6 py-3 rounded-xl border border-gray-300 text-black hover:bg-gray-100 transition-colors font-medium"
-                    >
-                        ยกเลิก
-                    </button>
-                    <button 
-                        type="button" 
-                        onclick="updateMenu()"
-                        class="px-6 py-3 rounded-xl gradient-mint-rose text-white hover:shadow-lg transition-all font-medium flex items-center justify-center"
-                    >
-                        <i class="fas fa-save mr-2"></i>
-                        อัพเดท
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+// ===== สีไอคอน 20 สีเดิม (เลือกสีอื่นเองได้จากช่องสุดท้าย) =====
+const COLORS = [
+  '#14b8a6','#06b6d4','#3b82f6','#6366f1','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#ef4444',
+  '#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#10b981','#059669','#0d9488','#0891b2','#0284c7'
+];
+const DEFAULT_COLOR = '#0d9488';
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwsHTkOBn4QTynHIn_7kV5P7AnuDZvInbart6FsZ9UN7ea6BjJe3yU7Ha0YOoZVoZQG/exec';
-        
-        // Medical and office icons for selection
-        const medicalIcons = [
-            'fas fa-stethoscope', 'fas fa-heartbeat', 'fas fa-pills', 'fas fa-syringe',
-            'fas fa-thermometer', 'fas fa-band-aid', 'fas fa-microscope', 'fas fa-x-ray',
-            'fas fa-ambulance', 'fas fa-hospital', 'fas fa-user-md', 'fas fa-tooth',
-            'fas fa-eye', 'fas fa-brain', 'fas fa-lungs', 'fas fa-heart',
-            'fas fa-bone', 'fas fa-dna', 'fas fa-virus', 'fas fa-shield-virus',
-            'fas fa-first-aid', 'fas fa-wheelchair', 'fas fa-bed', 'fas fa-calendar-check',
-            'fas fa-user-nurse', 'fas fa-clinic-medical', 'fas fa-procedures', 'fas fa-prescription-bottle',
-            'fas fa-prescription-bottle-alt', 'fas fa-capsules', 'fas fa-tablets', 'fas fa-mortar-pestle',
-            'fas fa-vial', 'fas fa-vials', 'fas fa-flask', 'fas fa-smoking-ban',
-            'fas fa-weight', 'fas fa-notes-medical', 'fas fa-file-medical', 'fas fa-file-medical-alt',
-            'fas fa-briefcase-medical', 'fas fa-laptop-medical', 'fas fa-comment-medical',
-            'fas fa-chart-line', 'fas fa-shield-alt', 'fas fa-exclamation-triangle', 'fas fa-tachometer-alt',
-            'fas fa-cogs', 'fas fa-book-medical', 'fas fa-lightbulb', 'fas fa-folder'
-        ];
+const ICONS = ('stethoscope heartbeat user-md hospital ambulance pills syringe thermometer band-aid x-ray dna microscope lungs brain tooth eye '+
+  'hand-holding-heart wheelchair bed clipboard-list chart-line calendar-check file-medical notes-medical prescription-bottle first-aid heart bone virus '+
+  'shield-virus mask hand-sparkles pump-medical weight-scale running apple-alt leaf water sun moon clock bell phone envelope home user users cog '+
+  'droplet calculator chart-pie table calendar-days qrcode file-signature folder-open book-open money-bill-wave robot cube video lightbulb award snowflake fire-extinguisher map comments user-nurse house-medical bed-pulse capsules tablets mortar-pestle vial vials flask weight-hanging file-waveform briefcase-medical laptop-medical comment-medical shield-halved triangle-exclamation gauge-high gears book-medical folder').split(' ').map(x=>'fa-'+x);
 
-        // Expanded color palette with 50 colors including reds, pinks, oranges, grays, black, and white
-        const colors = [
-            // Mint and Green tones
-            '#5eead4', '#99f6e4', '#a7f3d0', '#6ee7b7', '#86efac', '#bbf7d0', '#34d399', '#10b981', '#059669', '#047857',
-            // Red tones
-            '#fecaca', '#fca5a5', '#f87171', '#ef4444', '#dc2626', '#b91c1c', '#991b1b', '#7f1d1d', '#dc143c', '#b22222',
-            // Pink tones
-            '#fbb6ce', '#f9a8d4', '#f472b6', '#ec4899', '#db2777', '#be185d', '#9d174d', '#831843', '#ff69b4', '#ff1493',
-            // Orange tones
-            '#fed7aa', '#fdba74', '#fb923c', '#f97316', '#ea580c', '#dc2626', '#c2410c', '#9a3412', '#ff8c00', '#ff4500',
-            // Purple and Lavender tones
-            '#ddd6fe', '#c4b5fd', '#a78bfa', '#8b5cf6', '#7c3aed', '#6d28d9', '#5b21b6', '#4c1d95', '#9370db', '#8a2be2',
-            // Blue tones
-            '#a5b4fc', '#93c5fd', '#7dd3fc', '#67e8f9', '#3b82f6', '#2563eb', '#1d4ed8', '#1e40af', '#4169e1', '#0000ff',
-            // Yellow tones
-            '#fde68a', '#fcd34d', '#f59e0b', '#d97706', '#b45309', '#92400e', '#78350f', '#451a03', '#ffd700', '#ffff00',
-            // Gray tones
-            '#f3f4f6', '#e5e7eb', '#d1d5db', '#9ca3af', '#6b7280', '#4b5563', '#374151', '#1f2937', '#111827', '#000000',
-            // White
-            '#ffffff'
-        ];
+const $ = id => document.getElementById(id);
+const state = {menus:[], plans:[], cat:'', editing:false, menu:null, plan:null, del:null, icon:ICONS[0], color:DEFAULT_COLOR};
 
-        let menuData = [];
+// ===== ตัวช่วย =====
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function iconClass(v){
+  const m = String(v||'').match(/fa-[a-z0-9-]+/g) || [];
+  const n = m.filter(x=>!/^fa-(solid|regular|brands)$/.test(x)).pop();
+  return !n || n==='fa-kidneys' ? 'fa-droplet' : n;
+}
+function iconColor(c){
+  c = String(c||'').trim().toLowerCase();
+  if(!/^#[0-9a-f]{6}$/.test(c)) return DEFAULT_COLOR;
+  let v = [1,3,5].map(i=>parseInt(c.substr(i,2),16)/255);
+  const lum = a => a[0]*.3+a[1]*.59+a[2]*.11, max = Math.max(...v), min = Math.min(...v);
+  if(lum(v) <= .74) return c;
+  // สีอ่อนมองไม่ชัดบนปุ่มขาว จึงแสดงเป็นเฉดเดียวกันที่เข้มขึ้น
+  if(max-min < .04) return '#6b7280';
+  v = v.map(x=>(x-min)/(max-min));
+  const k = Math.min(1,.62/lum(v)); v = v.map(x=>Math.min(1,(x*.86+.1)*k));
+  return '#'+v.map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+}
+function paint(tile, icon, color){
+  tile.style.setProperty('--fg',`linear-gradient(${color},${color})`);
+  tile.querySelector('i').className = 'fas '+icon;
+}
+function safeUrl(u){ try{ const x=new URL(String(u).trim()); return /^(https?|line):$/.test(x.protocol)?x.href:''; }catch(e){ return ''; } }
+function toast(t){ const b=$('toast'); b.textContent=t; try{b.hidePopover();}catch(e){} try{b.showPopover();}catch(e){}
+  clearTimeout(toast.t); toast.t=setTimeout(()=>{try{b.hidePopover();}catch(e){}},2600); }
+function showErr(id,t){ $(id).textContent=t||''; $(id).hidden=!t; }
 
-        // Category icons mapping
-        const categoryIcons = {
-            'Daily Quality Check': 'fas fa-calendar-check',
-            'Service profile และแผนพัฒนา': 'fas fa-chart-line',
-            'ระบบคุณภาพและความปลอดภัย': 'fas fa-shield-alt',
-            'Risk profile': 'fas fa-exclamation-triangle',
-            'KPI': 'fas fa-tachometer-alt',
-            'Productivity': 'fas fa-cogs',
-            'ข้อมูลคลินิกและผลทางการแพทย์': 'fas fa-stethoscope',
-            'แนวปฏิบัติ': 'fas fa-book-medical',
-            'ผลงาน CQI และนวัตกรรม': 'fas fa-lightbulb',
-            'อื่นๆ': 'fas fa-folder'
-        };
+// เรียก Apps Script แบบ JSONP เหมือนระบบเดิม
+let seq=0;
+function api(url, params){
+  return new Promise((ok,no)=>{
+    const cb='hub_'+Date.now()+'_'+(++seq), s=document.createElement('script');
+    const end=()=>{ clearTimeout(t); s.remove(); window[cb]=()=>{}; };
+    const t=setTimeout(()=>{ end(); no(new Error('เซิร์ฟเวอร์ไม่ตอบกลับ กรุณาตรวจสอบรายการก่อนลองใหม่')); },45000);
+    window[cb]=r=>{ end(); ok(r); };
+    s.onerror=()=>{ end(); no(new Error('เชื่อมต่อฐานข้อมูลไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต')); };
+    s.src=url+'?'+new URLSearchParams({...params,callback:cb});
+    document.head.appendChild(s);
+  });
+}
+async function getRows(url){
+  const d=await api(url,{action:'getData'});
+  if(!Array.isArray(d)) throw new Error((d&&d.message)||'อ่านข้อมูลไม่ได้');
+  return d.map((r,i)=>({...r,row:i+2}));   // แถว 1 คือหัวตาราง
+}
+async function write(url,params){
+  const r=await api(url,params);
+  if(!r||!r.success) throw new Error((r&&r.message)||'บันทึกไม่สำเร็จ');
+}
+// ก่อนแก้ไขหรือลบ ตรวจว่าแถวในชีตยังเป็นรายการเดิม กันแก้ผิดแถวเมื่อมีคนอื่นแก้พร้อมกัน
+async function findRow(url,item,keys){
+  const same=r=>keys.every(k=>String(r[k]??'')===String(item[k]??''));
+  const rows=await getRows(url);
+  const hit=rows.find(r=>r.row===item.row&&same(r))||rows.find(same);
+  if(!hit) throw new Error('รายการนี้ถูกแก้ไขหรือลบไปแล้ว กรุณาโหลดหน้าใหม่');
+  return hit.row;
+}
 
-        // Initialize the application
-        document.addEventListener('DOMContentLoaded', function() {
-            loadMenuData();
-            initializeIconSelector();
-            initializeColorSelector();
-            setupEventListeners();
-            initializeRealTimeClock();
-        });
+// ===== ฐานข้อมูลเมนู: รองรับ Apps Script ทั้ง 2 แบบที่ใช้อยู่ =====
+// แบบ 'A' = หน่วยไตเทียม (getData/addData/updateData/deleteData)   แบบ 'B' = ตึก 7/4 (read/create/update/delete)
+async function callB(params){
+  let r;
+  try{ r=await (await fetch(SCRIPT_URL+'?'+new URLSearchParams(params))).json(); }
+  catch(e){ throw new Error('เชื่อมต่อฐานข้อมูลไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต'); }
+  if(!r||!r.success) throw new Error((r&&(r.error||r.message))||'ทำรายการไม่สำเร็จ');
+  return r;
+}
+const same = (a,b) => String(a.menuName)===String(b.menuName) && String(a.link)===String(b.link);
+const menuDB = CONFIG.backend==='B' ? {
+  read: async()=>((await callB({action:'read'})).data||[]).map((m,i)=>({menuName:m.name,link:m.link,icon:m.icon,color:m.color,workType:m.type,id:m.id??i,index:i})),
+  async find(old){ const l=await this.read(), hit=l.find(m=>String(m.id)===String(old.id)&&same(m,old))||l.find(m=>same(m,old));
+    if(!hit) throw new Error('รายการนี้ถูกแก้ไขหรือลบไปแล้ว กรุณาโหลดหน้าใหม่'); return hit; },
+  pack: d=>({name:d.menuName,link:d.link,type:d.workType,icon:'fas '+d.icon,color:d.color}),
+  async add(d){ await callB({action:'create',...this.pack(d)}); },
+  async update(old,d){ const h=await this.find(old); await callB({action:'update',id:h.id,...this.pack(d)}); },
+  async remove(old){ const h=await this.find(old); await callB({action:'delete',id:h.id,index:h.index}); }
+} : {
+  read: ()=>getRows(SCRIPT_URL),
+  add: d=>write(SCRIPT_URL,{action:'addData',...d}),
+  update: async(old,d)=>write(SCRIPT_URL,{action:'updateData',index:await findRow(SCRIPT_URL,old,['menuName','link']),...d}),
+  remove: async old=>write(SCRIPT_URL,{action:'deleteData',index:await findRow(SCRIPT_URL,old,['menuName','link'])})
+};
 
-        // Initialize real-time clock
-        function initializeRealTimeClock() {
-            updateDateTime();
-            // Update every second
-            setInterval(updateDateTime, 1000);
-        }
-        
+// ===== เมนู =====
+const usable = m => m.menuName && m.link;
+const typeOf = m => TYPES.some(t=>t[0]===String(m.workType||'').trim()) ? String(m.workType).trim() : 'อื่นๆ';
+const CACHE='smartHub:'+SCRIPT_URL.slice(-24);
 
+async function loadMenus(){
+  try{
+    state.menus=(await menuDB.read()).filter(usable);
+    try{ localStorage.setItem(CACHE,JSON.stringify(state.menus)); }catch(e){}
+    drawMenus();
+  }catch(e){
+    if(state.menus.length){ toast('แสดงรายการล่าสุดที่บันทึกไว้ '+e.message); return; }
+    const p=el('div','empty',e.message), b=el('button','btn','ลองใหม่');
+    b.onclick=()=>{ $('menus').innerHTML='<p class="empty">กำลังโหลดเมนู</p>'; loadMenus(); };
+    p.append(document.createElement('br'),b); $('menus').replaceChildren(p);
+  }
+}
+function drawChips(){
+  const have=TYPES.filter(t=>state.menus.some(m=>typeOf(m)===t[0]));
+  $('chips').replaceChildren(...[['','ทั้งหมด'],...have].map(([v,n])=>{
+    const b=el('button','chip',n); b.setAttribute('aria-pressed',state.cat===v);
+    b.onclick=()=>{ state.cat=v; drawMenus(); scrollTo({top:0}); [...$('chips').children].find(c=>c.getAttribute('aria-pressed')==='true')?.scrollIntoView({inline:'center',block:'nearest'}); };
+    return b;
+  }));
+}
+function drawMenus(){
+  if(state.cat && !state.menus.some(m=>typeOf(m)===state.cat)) state.cat='';
+  const left=$('chips').scrollLeft; drawChips(); $('chips').scrollLeft=left;
+  const q=$('q').value.trim().toLowerCase();
+  const out=[];
+  for(const [type] of TYPES){
+    if(!q && state.cat && state.cat!==type) continue;
+    const list=state.menus.filter(m=>typeOf(m)===type && (!q||(m.menuName+' '+type).toLowerCase().includes(q)));
+    if(!list.length) continue;
+    const s=el('section'), g=el('div','grid'); g.append(...list.map(drawApp)); s.append(el('h2','',type),g); out.push(s);
+  }
+  if(!out.length) out.push(el('p','empty', q?'ไม่พบระบบที่ค้นหา':'ยังไม่มีเมนู กดปุ่มสามจุดด้านล่างเพื่อเพิ่ม'));
+  $('menus').replaceChildren(...out);
+  $('planSec').hidden=!!(!PLAN_SCRIPT_URL||q||state.cat||state.editing);
+  document.body.classList.toggle('editing',state.editing);
+  $('pill').hidden=state.editing; $('donebar').hidden=!state.editing;
+  $('editMenuBtn').querySelector('span').textContent=state.editing?'เสร็จสิ้น':'แก้ไข / ลบเมนู';
+  $('editMenuBtn').querySelector('i').className='fas '+(state.editing?'fa-check':'fa-pen');
+}
+function drawApp(m){
+  const cell=el('div','cell'), a=el('a','app'), tile=el('span','tile');
+  const url=safeUrl(m.link);
+  if(url) a.href=url;
+  a.title=m.menuName; a.draggable=false; a.setAttribute('role','link'); a.tabIndex=0;
+  if(!/Line/i.test(navigator.userAgent)){ a.target='_blank'; a.rel='noopener'; }
+  tile.append(el('i')); paint(tile,iconClass(m.icon),iconColor(m.color));
+  a.append(tile,el('span','name',m.menuName));
+  let timer,held=false,x=0,y=0;
+  const hold=()=>{ if(state.editing||$('actDlg').open) return; held=true; appActions(m); };
+  a.onpointerdown=e=>{ held=false; if(e.pointerType==='mouse') return; x=e.clientX; y=e.clientY; timer=setTimeout(hold,520); };
+  a.onpointermove=e=>{ if(Math.hypot(e.clientX-x,e.clientY-y)>10) clearTimeout(timer); };
+  a.onpointerup=a.onpointercancel=()=>clearTimeout(timer);
+  a.oncontextmenu=e=>{ e.preventDefault(); clearTimeout(timer); hold(); };
+  a.onclick=e=>{
+    if(held){ e.preventDefault(); held=false; return; }
+    if(state.editing){ e.preventDefault(); openMenu(m); return; }
+    if(!url){ e.preventDefault(); toast('ลิงก์นี้ไม่ถูกต้อง กดค้างที่ไอคอนเพื่อแก้ไข'); }
+  };
+  const del=el('button','badge'); del.innerHTML='<i class="fas fa-minus"></i>'; del.setAttribute('aria-label','ลบ '+m.menuName);
+  del.onclick=()=>askDelete('menu',m);
+  cell.append(a,del); return cell;
+}
 
-        // Update date and time display
-        function updateDateTime() {
-            const now = new Date();
-            
-            // Format date in Thai
-            const dateOptions = {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                timeZone: 'Asia/Bangkok'
-            };
-            
-            const thaiDate = now.toLocaleDateString('th-TH', dateOptions);
-            
-            // Format time
-            const timeOptions = {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false,
-                timeZone: 'Asia/Bangkok'
-            };
-            
-            const thaiTime = now.toLocaleTimeString('th-TH', timeOptions);
-            
-            // Update DOM elements
-            const dateElement = document.getElementById('currentDate');
-            const timeElement = document.getElementById('currentTime');
-            
-            if (dateElement) {
-                dateElement.textContent = thaiDate;
-            }
-            
-            if (timeElement) {
-                timeElement.textContent = thaiTime;
-            }
-        }
+// ===== แผ่นเมนูจัดการ =====
+function actions(title,items){
+  $('actTitle').textContent=title;
+  $('actList').replaceChildren(...items.map(([ic,t,fn,del])=>{
+    const b=el('button','act'+(del?' del':'')); b.append(el('i','fas '+ic),el('span','',t));
+    b.onclick=()=>{ $('actDlg').close(); fn(); }; return b;
+  }));
+  $('actDlg').showModal();
+}
+function appActions(m){ actions(m.menuName,[['fa-pen','แก้ไข',()=>openMenu(m)],['fa-trash','ลบ',()=>askDelete('menu',m),true]]); }
+$('more').onclick=()=>actions('จัดการ Smart Hub',[
+  ['fa-plus','เพิ่มเมนูใหม่',()=>openMenu(null)],
+  ['fa-pen','แก้ไขหรือลบเมนู',()=>setEditing(true)],
+  ...(PLAN_SCRIPT_URL?[['fa-tasks','ไปที่แผนพัฒนาต่อเนื่อง',()=>{ state.cat=''; $('q').value=''; drawMenus(); $('planSec').scrollIntoView({behavior:'smooth'}); }]]:[])
+]);
+function setEditing(on){ state.editing=on; if(on) $('q').value=''; drawMenus(); }
+$('done').onclick=()=>setEditing(false);
+$('addMenu').onclick=()=>openMenu(null);
+$('editMenuBtn').onclick=()=>setEditing(!state.editing);
+$('q').oninput=drawMenus;
 
-        // Setup event listeners
-        function setupEventListeners() {
-            // Add menu button
-            document.getElementById('addMenuBtn').addEventListener('click', () => {
-                openModal('addMenuModal');
-            });
+// ===== ฟอร์มเมนู =====
+TYPES.forEach(([v])=>$('fType').add(new Option(v,v)));
+function preview(){
+  paint($('pvTile'),state.icon,state.color); $('pvName').textContent=$('fName').value||'ชื่อเมนู';
+  document.querySelectorAll('#fIcons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.icon));
+  document.querySelectorAll('#fTones button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===state.color));
+  const own=!COLORS.includes(state.color); $('fOwn').value=state.color; $('ownWrap').classList.toggle('on',own); $('ownWrap').style.setProperty('--c',own?state.color:'');
+}
+$('fTones').prepend(...COLORS.map((c,i)=>{ const b=el('button'); b.type='button'; b.dataset.c=c; b.style.setProperty('--c',c); b.setAttribute('aria-label','สีที่ '+(i+1)); b.onclick=()=>{state.color=c;preview();}; return b; }));
+$('fOwn').oninput=e=>{ state.color=iconColor(e.target.value); preview(); };
+$('fName').oninput=preview;
+function openMenu(m){
+  state.menu=m; state.icon=m?iconClass(m.icon):ICONS[0]; state.color=m?iconColor(m.color):DEFAULT_COLOR;
+  const list=ICONS.includes(state.icon)?ICONS:[state.icon,...ICONS];
+  $('fIcons').replaceChildren(...list.map(ic=>{ const b=el('button'); b.type='button'; b.dataset.v=ic; b.setAttribute('aria-label',ic.slice(3)); b.append(el('i','fas '+ic)); b.onclick=()=>{state.icon=ic;preview();}; return b; }));
+  $('menuTitle').textContent=m?'แก้ไขเมนู':'เพิ่มเมนูใหม่';
+  $('fName').value=m?m.menuName:''; $('fLink').value=m?m.link:''; $('fType').value=m?typeOf(m):(state.cat||TYPES[0][0]);
+  $('menuDel').hidden=!m; showErr('menuErr'); preview(); $('menuDlg').showModal(); $('menuDlg').scrollTop=0;
+}
+async function busy(btn,errId,fn){
+  const t=btn.textContent; btn.disabled=true; btn.textContent='กำลังดำเนินการ'; showErr(errId);
+  try{ await fn(); }catch(e){ showErr(errId,e.message); }
+  btn.disabled=false; btn.textContent=t;
+}
+$('menuForm').onsubmit=e=>{
+  e.preventDefault(); if($('menuSave').disabled) return;
+  const name=$('fName').value.trim(), link=$('fLink').value.trim();
+  if(!name) return showErr('menuErr','กรุณากรอกชื่อเมนู');
+  if(!safeUrl(link)) return showErr('menuErr','กรุณากรอกลิงก์ให้ครบ โดยขึ้นต้นด้วย https://');
+  const old=state.menu;
+  const data={menuName:name,link,workType:$('fType').value,icon:state.icon,color:iconColor(state.color)};
+  busy($('menuSave'),'menuErr',async()=>{
+    if(old) await menuDB.update(old,data); else await menuDB.add(data);
+    $('menuDlg').close(); toast(old?'บันทึกการแก้ไขแล้ว':'เพิ่มเมนูแล้ว'); await loadMenus();
+  });
+};
+$('menuDel').onclick=()=>askDelete('menu',state.menu);
 
-            // Close modal when clicking outside
-            document.addEventListener('click', (e) => {
-                if (e.target.classList.contains('modal-backdrop')) {
-                    closeModal(e.target.parentElement.id);
-                }
-            });
+// ===== ลบ =====
+function askDelete(kind,item){
+  state.del={kind,item}; showErr('delErr');
+  $('delTitle').textContent='ลบ “'+(kind==='menu'?item.menuName:item.title)+'” ใช่หรือไม่';
+  $('delPw').value=''; $('delPwBox').hidden=!(kind==='menu'&&CONFIG.deletePassword);
+  $('delDlg').showModal();
+}
+$('delGo').onclick=()=>busy($('delGo'),'delErr',async()=>{
+  const {kind,item}=state.del, menu=kind==='menu';
+  if(menu && CONFIG.deletePassword && $('delPw').value!==CONFIG.deletePassword) throw new Error('รหัสผ่านไม่ถูกต้อง');
+  if(menu) await menuDB.remove(item);
+  else await write(PLAN_SCRIPT_URL,{action:'deleteData',index:await findRow(PLAN_SCRIPT_URL,item,['title','progress','notes'])});
+  $('delDlg').close(); $(menu?'menuDlg':'planDlg').close(); toast('ลบแล้ว');
+  await (menu?loadMenus():loadPlans());
+});
 
-            // Escape key to close modal
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    const openModal = document.querySelector('.fixed.inset-0:not(.hidden)');
-                    if (openModal) {
-                        closeModal(openModal.id);
-                    }
-                }
-            });
+// ===== แผนพัฒนา =====
+async function loadPlans(){
+  try{ state.plans=(await getRows(PLAN_SCRIPT_URL)).filter(p=>p.title); drawPlans(); }
+  catch(e){ $('plans').replaceChildren(el('li','empty',e.message)); }
+}
+function drawPlans(){
+  if(!state.plans.length) return $('plans').replaceChildren(el('li','empty','ยังไม่มีแผนพัฒนา'));
+  $('plans').replaceChildren(...state.plans.map(p=>{
+    const v=Math.max(0,Math.min(100,Number(p.progress)||0)), li=el('li'), b=el('button','plan');
+    b.append(el('b','',p.title)); if(p.notes) b.append(el('small','',p.notes));
+    const bar=el('span','bar'), track=el('span'), fill=el('i'); fill.style.width=v+'%'; track.append(fill); bar.append(track,el('span','',v+'%')); b.append(bar);
+    b.onclick=()=>openPlan(p); li.append(b); return li;
+  }));
+}
+function openPlan(p){
+  state.plan=p; $('planTitle').textContent=p?'แก้ไขแผนพัฒนา':'เพิ่มแผนพัฒนา';
+  $('pTitle').value=p?p.title:''; $('pProg').value=p?(Number(p.progress)||0):0; $('pNote').value=p?(p.notes||''):'';
+  $('planDel').hidden=!p; showErr('planErr'); $('planDlg').showModal();
+}
+$('addPlan').onclick=()=>openPlan(null);
+$('planDel').onclick=()=>askDelete('plan',state.plan);
+$('planForm').onsubmit=e=>{
+  e.preventDefault(); if($('planSave').disabled) return;
+  const title=$('pTitle').value.trim(), progress=Number($('pProg').value||0), old=state.plan;
+  if(!title) return showErr('planErr','กรุณากรอกหัวข้อ');
+  if(!(progress>=0&&progress<=100)) return showErr('planErr','ความคืบหน้าต้องอยู่ระหว่าง 0 ถึง 100');
+  const data={title,progress:Math.round(progress),notes:$('pNote').value.trim()};
+  busy($('planSave'),'planErr',async()=>{
+    if(old) await write(PLAN_SCRIPT_URL,{action:'updateData',index:await findRow(PLAN_SCRIPT_URL,old,['title','progress','notes']),...data});
+    else await write(PLAN_SCRIPT_URL,{action:'addData',...data});
+    $('planDlg').close(); toast('บันทึกแผนแล้ว'); await loadPlans();
+  });
+};
 
-            // Add touch event listeners for better mobile support
-            document.addEventListener('touchstart', function(e) {
-                // Add touch feedback
-                if (e.target.closest('.menu-item')) {
-                    e.target.closest('.menu-item').style.opacity = '0.8';
-                }
-            });
+addEventListener('scroll',()=>{ const n=document.querySelector('nav'); n.classList.toggle('stuck',n.getBoundingClientRect().top<=0); },{passive:true});
 
-            document.addEventListener('touchend', function(e) {
-                // Remove touch feedback
-                if (e.target.closest('.menu-item')) {
-                    e.target.closest('.menu-item').style.opacity = '1';
-                }
-            });
-        }
+// ===== ปิดหน้าต่าง =====
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('#actDlg,#delDlg').forEach(d=>d.onclick=e=>{ if(e.target===d) d.close(); });
 
-        // Load menu data from Google Sheets
-        async function loadMenuData() {
-            try {
-                const response = await fetch(`${SCRIPT_URL}?action=read`);
-                const data = await response.json();
-                
-                if (data.success) {
-                    menuData = data.data;
-                    filteredData = [...menuData];
-                    renderMenus();
-                } else {
-                    console.error('Error loading data:', data.error);
-                    showError('ไม่สามารถโหลดข้อมูลได้');
-                }
-            } catch (error) {
-                console.error('Network error:', error);
-                showError('เกิดข้อผิดพลาดในการเชื่อมต่อ');
-            }
-        }
+document.title=CONFIG.title+' สถาบันบำราศนราดูร'; $('hubTitle').textContent=CONFIG.title; $('hubSub').textContent=CONFIG.subtitle; $('hubGoal').textContent=CONFIG.goal;
+$('planSec').hidden=!PLAN_SCRIPT_URL;
 
-
-
-        // Render menu items grouped by category
-        function renderMenus() {
-            const container = document.getElementById('menuContainer');
-            const loading = document.getElementById('loading');
-            
-            loading.classList.add('hidden');
-            container.classList.remove('hidden');
-            
-            // Group menus by category
-            const groupedMenus = {};
-            menuData.forEach((menu, index) => {
-                const category = menu.type || 'อื่นๆ';
-                if (!groupedMenus[category]) {
-                    groupedMenus[category] = [];
-                }
-                groupedMenus[category].push({ ...menu, originalIndex: index });
-            });
-            
-            // Sort categories with Daily Quality Check first
-            const sortedCategories = Object.keys(groupedMenus).sort((a, b) => {
-                if (a === 'Daily Quality Check') return -1;
-                if (b === 'Daily Quality Check') return 1;
-                return a.localeCompare(b, 'th');
-            });
-            
-            // Render each category
-            container.innerHTML = sortedCategories.map(category => {
-                const menus = groupedMenus[category];
-                const categoryIcon = categoryIcons[category] || 'fas fa-folder';
-                
-                return `
-                    <div class="mb-12">
-                        <!-- Category Header -->
-                        <div class="mb-6">
-                            <h2 class="text-xl font-semibold text-gray-800 flex items-center pb-2 border-b-2 border-mint-300">
-                                <i class="${categoryIcon} text-mint-400 mr-3 text-2xl"></i>
-                                ${category}
-                                <span class="ml-auto text-sm font-normal text-mint-600">${menus.length} รายการ</span>
-                            </h2>
-                        </div>
-                        
-                        <!-- Menu List - Smartphone Style -->
-                        <div class="flex justify-center">
-                            <div class="w-3/5 space-y-4">
-                                ${menus.map(menu => `
-                                    <div class="menu-item bg-white rounded-3xl py-8 px-6 cursor-pointer group relative overflow-hidden border border-gray-200 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 active:translate-y-0 active:shadow-md" 
-                                       style="box-shadow: 0 8px 25px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.4);"
-                                       onclick="handleMenuClick('${menu.link}', event)"
-                                       ontouchstart="this.style.transform='scale(0.98) translateY(2px)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2), 0 2px 5px rgba(0,0,0,0.15)'" 
-                                       ontouchend="this.style.transform='scale(1) translateY(0px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.4)'"
-                                       data-url="${menu.link}">
-                                    
-                                    <!-- Menu Actions -->
-                                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex gap-2">
-                                        <button 
-                                            onclick="event.stopPropagation(); editMenu(${menu.originalIndex})" 
-                                            class="w-10 h-10 rounded-full bg-white/90 text-mint-500 hover:bg-mint-100 transition-colors flex items-center justify-center shadow-sm"
-                                            title="แก้ไข"
-                                        >
-                                            <i class="fas fa-edit text-sm"></i>
-                                        </button>
-                                        <button 
-                                            onclick="event.stopPropagation(); deleteMenu(${menu.originalIndex})" 
-                                            class="w-10 h-10 rounded-full bg-white/90 text-rose-500 hover:bg-rose-100 transition-colors flex items-center justify-center shadow-sm"
-                                            title="ลบ"
-                                        >
-                                            <i class="fas fa-trash text-sm"></i>
-                                        </button>
-                                    </div>
-                                    
-                                    <!-- Menu Content - Centered Smartphone Style -->
-                                    <div class="flex flex-col items-center justify-center text-center space-y-4">
-                                        <!-- Menu Icon -->
-                                        <div class="flex-shrink-0">
-                                            <div class="w-20 h-20 rounded-3xl flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, ${menu.color}25, ${menu.color}15);">
-                                                <i class="${menu.icon} text-4xl animated-icon" style="color: ${menu.color}"></i>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Menu Info -->
-                                        <div class="flex-1 min-w-0 max-w-full">
-                                            <h3 class="text-xl font-semibold text-gray-800 leading-tight">${menu.name}</h3>
-                                        </div>
-                                        
-                                        <!-- Tap Indicator -->
-                                        <div class="flex-shrink-0 mt-2">
-                                            <div class="w-8 h-1 bg-gradient-to-r from-mint-300 to-mint-400 rounded-full opacity-60 group-hover:opacity-100 transition-opacity"></div>
-                                        </div>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-
-
-        // Handle menu click with multiple fallback methods
-        function handleMenuClick(url, event) {
-            console.log('Menu clicked:', url);
-            
-            if (!url) return;
-            
-            // Add visual feedback
-            const menuItem = event ? event.currentTarget : null;
-            if (menuItem) {
-                menuItem.style.transform = 'scale(0.98)';
-                setTimeout(() => {
-                    menuItem.style.transform = 'scale(1)';
-                }, 150);
-            }
-            
-            // Check if we're in LINE app
-            const userAgent = navigator.userAgent.toLowerCase();
-            const isLineApp = userAgent.includes('line') || 
-                             userAgent.includes('liff') ||
-                             window.LineIt || 
-                             window.liff ||
-                             window.location.href.includes('line.me') ||
-                             window.location.href.includes('liff');
-            
-            console.log('Is LINE app:', isLineApp);
-            console.log('User Agent:', userAgent);
-            
-            if (isLineApp) {
-                // In LINE app - try multiple methods
-                openLinkInLine(url);
-            } else {
-                // In regular browser - use window.open
-                try {
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                } catch (error) {
-                    console.error('Window.open failed:', error);
-                    // Fallback to location.href
-                    window.location.href = url;
-                }
-            }
-        }
-
-        // Process Google Drive URLs for better compatibility
-        function processGoogleDriveUrl(url) {
-            if (!url) return url;
-            
-            // Convert Google Drive view links to direct links
-            if (url.includes('drive.google.com/file/d/')) {
-                // Extract file ID from various Google Drive URL formats
-                let fileId = null;
-                
-                // Format: https://drive.google.com/file/d/FILE_ID/view
-                const viewMatch = url.match(/\/file\/d\/([a-zA-Z0-9-_]+)/);
-                if (viewMatch) {
-                    fileId = viewMatch[1];
-                }
-                
-                if (fileId) {
-                    // For PDF files, use the preview URL which works better in LINE
-                    if (url.toLowerCase().includes('.pdf') || url.includes('view')) {
-                        return `https://drive.google.com/file/d/${fileId}/preview`;
-                    }
-                    // For other files, use direct download
-                    return `https://drive.google.com/uc?export=download&id=${fileId}`;
-                }
-            }
-            
-            // Convert Google Drive folder sharing links
-            if (url.includes('drive.google.com/drive/folders/')) {
-                const folderMatch = url.match(/\/folders\/([a-zA-Z0-9-_]+)/);
-                if (folderMatch) {
-                    const folderId = folderMatch[1];
-                    return `https://drive.google.com/drive/folders/${folderId}`;
-                }
-            }
-            
-            return url;
-        }
-
-        // Enhanced link opening function for LINE app
-        function openLinkInLine(url) {
-            if (!url) return;
-            
-            console.log('Opening URL in LINE:', url);
-            
-            // Process Google Drive URLs for better compatibility
-            let processedUrl = processGoogleDriveUrl(url);
-            console.log('Processed URL:', processedUrl);
-            
-            // Try multiple methods in sequence
-            try {
-                // Method 1: Try window.open first
-                const newWindow = window.open(processedUrl, '_blank', 'noopener,noreferrer');
-                
-                // Check if popup was blocked
-                if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
-                    console.log('Popup blocked, trying location.href');
-                    
-                    // Method 2: Use location.href directly
-                    window.location.href = processedUrl;
-                } else {
-                    console.log('Window opened successfully');
-                }
-            } catch (error) {
-                console.error('Error opening window:', error);
-                
-                // Method 3: Fallback to location.href
-                try {
-                    window.location.href = processedUrl;
-                } catch (locationError) {
-                    console.error('All methods failed:', locationError);
-                    // Force navigation as last resort
-                    document.location = processedUrl;
-                }
-            }
-        }
-
-
-
-
-
-        // Modal functions
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Initialize icon selector
-        function initializeIconSelector() {
-            const selector = document.getElementById('iconSelector');
-            selector.innerHTML = medicalIcons.map(icon => `
-                <div class="icon-option p-3 rounded-xl cursor-pointer transition-all hover:bg-gray-200 border-2 border-transparent" onclick="selectIcon('${icon}', this)">
-                    <i class="${icon} text-xl text-black"></i>
-                </div>
-            `).join('');
-            
-            selector.firstElementChild.classList.add('border-mint-400', 'bg-gray-200');
-        }
-
-        // Initialize edit icon selector
-        function initializeEditIconSelector() {
-            const selector = document.getElementById('editIconSelector');
-            selector.innerHTML = medicalIcons.map(icon => `
-                <div class="icon-option p-3 rounded-xl cursor-pointer transition-all hover:bg-gray-200 border-2 border-transparent" onclick="selectEditIcon('${icon}', this)">
-                    <i class="${icon} text-xl text-black"></i>
-                </div>
-            `).join('');
-        }
-
-        // Initialize color selector
-        function initializeColorSelector() {
-            const selector = document.getElementById('colorSelector');
-            selector.innerHTML = colors.map(color => `
-                <div class="color-option w-8 h-8 rounded-full cursor-pointer transition-all hover:scale-110 border-2 border-transparent" style="background-color: ${color}" onclick="selectColor('${color}', this)"></div>
-            `).join('');
-            
-            selector.firstElementChild.classList.add('border-gray-400', 'scale-110');
-        }
-
-        // Initialize edit color selector
-        function initializeEditColorSelector() {
-            const selector = document.getElementById('editColorSelector');
-            selector.innerHTML = colors.map(color => `
-                <div class="color-option w-8 h-8 rounded-full cursor-pointer transition-all hover:scale-110 border-2 border-transparent" style="background-color: ${color}" onclick="selectEditColor('${color}', this)"></div>
-            `).join('');
-        }
-
-        // Select icon
-        function selectIcon(iconClass, element) {
-            document.querySelectorAll('#iconSelector .icon-option').forEach(el => {
-                el.classList.remove('border-mint-400', 'bg-gray-200');
-            });
-            element.classList.add('border-mint-400', 'bg-gray-200');
-            document.getElementById('selectedIcon').value = iconClass;
-        }
-
-        // Select color
-        function selectColor(color, element) {
-            document.querySelectorAll('#colorSelector .color-option').forEach(el => {
-                el.classList.remove('border-gray-400', 'scale-110');
-            });
-            element.classList.add('border-gray-400', 'scale-110');
-            document.getElementById('selectedColor').value = color;
-        }
-
-        // Select edit icon
-        function selectEditIcon(iconClass, element) {
-            document.querySelectorAll('#editIconSelector .icon-option').forEach(el => {
-                el.classList.remove('border-mint-400', 'bg-gray-200');
-            });
-            element.classList.add('border-mint-400', 'bg-gray-200');
-            document.getElementById('editSelectedIcon').value = iconClass;
-        }
-
-        // Select edit color
-        function selectEditColor(color, element) {
-            document.querySelectorAll('#editColorSelector .color-option').forEach(el => {
-                el.classList.remove('border-gray-400', 'scale-110');
-            });
-            element.classList.add('border-gray-400', 'scale-110');
-            document.getElementById('editSelectedColor').value = color;
-        }
-
-        // Save new menu
-        async function saveMenu() {
-            const formData = {
-                action: 'create',
-                name: document.getElementById('menuName').value,
-                link: document.getElementById('menuLink').value,
-                type: document.getElementById('menuType').value,
-                icon: document.getElementById('selectedIcon').value,
-                color: document.getElementById('selectedColor').value
-            };
-
-            if (!formData.name || !formData.link) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'ข้อมูลไม่ครบถ้วน',
-                    text: 'กรุณากรอกข้อมูลให้ครบถ้วน',
-                    confirmButtonColor: '#14b8a6',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdrop: 'rgba(0, 0, 0, 0.4)'
-                });
-                return;
-            }
-
-            Swal.fire({
-                title: 'กำลังบันทึก...',
-                text: 'กรุณารอสักครู่',
-                allowOutsideClick: false,
-                background: 'rgba(255, 255, 255, 0.95)',
-                backdrop: 'rgba(0, 0, 0, 0.4)',
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-
-            try {
-                const params = new URLSearchParams(formData);
-                const response = await fetch(`${SCRIPT_URL}?${params}`, {
-                    method: 'GET'
-                });
-
-                const result = await response.json();
-                
-                if (result.success) {
-                    closeModal('addMenuModal');
-                    document.getElementById('addMenuForm').reset();
-                    await loadMenuData();
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'บันทึกข้อมูลสำเร็จ!',
-                        text: 'เมนูใหม่ถูกเพิ่มเรียบร้อยแล้ว',
-                        confirmButtonColor: '#14b8a6',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        backdrop: 'rgba(0, 0, 0, 0.4)',
-                        timer: 2000,
-                        timerProgressBar: true
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'เกิดข้อผิดพลาด',
-                        text: result.error || 'ไม่สามารถบันทึกข้อมูลได้',
-                        confirmButtonColor: '#14b8a6',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        backdrop: 'rgba(0, 0, 0, 0.4)'
-                    });
-                }
-            } catch (error) {
-                console.error('Error saving menu:', error);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'เกิดข้อผิดพลาด',
-                    text: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้',
-                    confirmButtonColor: '#14b8a6',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdrop: 'rgba(0, 0, 0, 0.4)'
-                });
-            }
-        }
-
-        // Edit menu
-        function editMenu(index) {
-            const menu = menuData[index];
-            
-            document.getElementById('editMenuId').value = index;
-            document.getElementById('editMenuName').value = menu.name;
-            document.getElementById('editMenuLink').value = menu.link;
-            document.getElementById('editMenuType').value = menu.type || 'อื่นๆ';
-            document.getElementById('editSelectedIcon').value = menu.icon;
-            document.getElementById('editSelectedColor').value = menu.color;
-            
-            initializeEditIconSelector();
-            initializeEditColorSelector();
-            
-            setTimeout(() => {
-                const iconOption = document.querySelector(`#editIconSelector .icon-option i.${menu.icon.replace(/\s+/g, '.')}`);
-                if (iconOption) {
-                    iconOption.parentElement.classList.add('border-mint-400', 'bg-gray-200');
-                }
-                
-                const colorOption = document.querySelector(`#editColorSelector .color-option[style*="${menu.color}"]`);
-                if (colorOption) {
-                    colorOption.classList.add('border-gray-400', 'scale-110');
-                }
-            }, 100);
-            
-            openModal('editMenuModal');
-        }
-
-        // Update menu
-        async function updateMenu() {
-            const index = document.getElementById('editMenuId').value;
-            const menu = menuData[index];
-            
-            const formData = {
-                action: 'update',
-                id: menu.id || (index + 1),
-                name: document.getElementById('editMenuName').value,
-                link: document.getElementById('editMenuLink').value,
-                type: document.getElementById('editMenuType').value,
-                icon: document.getElementById('editSelectedIcon').value,
-                color: document.getElementById('editSelectedColor').value
-            };
-
-            if (!formData.name || !formData.link) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'ข้อมูลไม่ครบถ้วน',
-                    text: 'กรุณากรอกข้อมูลให้ครบถ้วน',
-                    confirmButtonColor: '#14b8a6',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdrop: 'rgba(0, 0, 0, 0.4)'
-                });
-                return;
-            }
-
-            Swal.fire({
-                title: 'กำลังอัพเดท...',
-                text: 'กรุณารอสักครู่',
-                allowOutsideClick: false,
-                background: 'rgba(255, 255, 255, 0.95)',
-                backdrop: 'rgba(0, 0, 0, 0.4)',
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-
-            try {
-                const params = new URLSearchParams(formData);
-                const response = await fetch(`${SCRIPT_URL}?${params}`, {
-                    method: 'GET'
-                });
-
-                const result = await response.json();
-                
-                if (result.success) {
-                    menuData[index] = {
-                        ...menu,
-                        name: formData.name,
-                        link: formData.link,
-                        type: formData.type,
-                        icon: formData.icon,
-                        color: formData.color
-                    };
-                    
-                    filteredData = [...menuData];
-                    renderMenus();
-                    closeModal('editMenuModal');
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'อัพเดทสำเร็จ!',
-                        text: 'ข้อมูลเมนูถูกอัพเดทเรียบร้อยแล้ว',
-                        confirmButtonColor: '#14b8a6',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        backdrop: 'rgba(0, 0, 0, 0.4)',
-                        timer: 2000,
-                        timerProgressBar: true
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'เกิดข้อผิดพลาด',
-                        text: result.error || 'ไม่สามารถอัพเดทข้อมูลได้',
-                        confirmButtonColor: '#14b8a6',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        backdrop: 'rgba(0, 0, 0, 0.4)'
-                    });
-                }
-            } catch (error) {
-                console.error('Error updating menu:', error);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'เกิดข้อผิดพลาด',
-                    text: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้',
-                    confirmButtonColor: '#14b8a6',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdrop: 'rgba(0, 0, 0, 0.4)'
-                });
-            }
-        }
-
-        // Delete menu
-        async function deleteMenu(index) {
-            const menu = menuData[index];
-            
-            const passwordResult = await Swal.fire({
-                title: 'ใส่รหัสผ่าน',
-                text: 'กรุณาใส่รหัสผ่านเพื่อลบเมนู',
-                input: 'password',
-                inputPlaceholder: 'รหัสผ่าน',
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonColor: '#14b8a6',
-                cancelButtonColor: '#6b7280',
-                confirmButtonText: 'ตรวจสอบ',
-                cancelButtonText: 'ยกเลิก',
-                background: 'rgba(255, 255, 255, 0.95)',
-                backdrop: 'rgba(0, 0, 0, 0.4)',
-                inputValidator: (value) => {
-                    if (!value) {
-                        return 'กรุณาใส่รหัสผ่าน';
-                    }
-                    if (value !== '1234') {
-                        return 'รหัสผ่านไม่ถูกต้อง';
-                    }
-                }
-            });
-
-            if (!passwordResult.isConfirmed) {
-                return;
-            }
-            
-            const result = await Swal.fire({
-                title: 'ยืนยันการลบ',
-                text: `คุณต้องการลบเมนู "${menu.name}" หรือไม่?`,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#f43f5e',
-                cancelButtonColor: '#6b7280',
-                confirmButtonText: 'ลบ',
-                cancelButtonText: 'ยกเลิก',
-                background: 'rgba(255, 255, 255, 0.95)',
-                backdrop: 'rgba(0, 0, 0, 0.4)'
-            });
-
-            if (result.isConfirmed) {
-                Swal.fire({
-                    title: 'กำลังลบ...',
-                    text: 'กรุณารอสักครู่',
-                    allowOutsideClick: false,
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdrop: 'rgba(0, 0, 0, 0.4)',
-                    didOpen: () => {
-                        Swal.showLoading();
-                    }
-                });
-
-                try {
-                    const params = new URLSearchParams({
-                        action: 'delete',
-                        id: menu.id || (index + 1),
-                        index: index
-                    });
-                    
-                    const response = await fetch(`${SCRIPT_URL}?${params}`, {
-                        method: 'GET'
-                    });
-
-                    const deleteResult = await response.json();
-                    
-                    if (deleteResult.success) {
-                        menuData.splice(index, 1);
-                        filteredData = [...menuData];
-                        renderMenus();
-                        
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'ลบสำเร็จ!',
-                            text: 'เมนูถูกลบเรียบร้อยแล้ว',
-                            confirmButtonColor: '#14b8a6',
-                            background: 'rgba(255, 255, 255, 0.95)',
-                            backdrop: 'rgba(0, 0, 0, 0.4)',
-                            timer: 2000,
-                            timerProgressBar: true
-                        });
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'เกิดข้อผิดพลาด',
-                            text: deleteResult.error || 'ไม่สามารถลบข้อมูลได้',
-                            confirmButtonColor: '#14b8a6',
-                            background: 'rgba(255, 255, 255, 0.95)',
-                            backdrop: 'rgba(0, 0, 0, 0.4)'
-                        });
-                    }
-                } catch (error) {
-                    console.error('Error deleting menu:', error);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'เกิดข้อผิดพลาด',
-                        text: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้',
-                        confirmButtonColor: '#14b8a6',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        backdrop: 'rgba(0, 0, 0, 0.4)'
-                    });
-                }
-            }
-        }
-
-        // Show error message
-        function showError(message) {
-            document.getElementById('loading').innerHTML = `
-                <div class="glass rounded-2xl p-8 text-center">
-                    <i class="fas fa-exclamation-triangle text-4xl text-rose-500 mb-4"></i>
-                    <p class="text-gray-700 font-medium">${message}</p>
-                </div>
-            `;
-        }
-    </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9659bd072078ce0f',t:'MTc1MzU5NDE1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+// ===== เริ่มทำงาน: แสดงรายการล่าสุดทันที แล้วดึงข้อมูลใหม่ =====
+try{ const c=JSON.parse(localStorage.getItem(CACHE)||'[]'); if(Array.isArray(c)&&c.length){ state.menus=c; drawMenus(); } }catch(e){}
+loadMenus(); if(PLAN_SCRIPT_URL) loadPlans();
+</script>
+</body>
 </html>
